@@ -1,0 +1,11 @@
+name = "yaskeh-gamestation"
+compatibility_date = "2026-10-01"
+workers_dev = false
+
+routes = [
+  { pattern = "yaskehgamestation.my.id", custom_domain = true },
+  { pattern = "www.yaskehgamestation.my.id", custom_domain = true },
+]
+
+[assets]
+directory = "./situs"

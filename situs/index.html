@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yaskeh Gamestation | Rental & Jual PS di Pematang Reba</title>
+<meta name="description" content="Rental PS3, PS4, PS5 dan paket full set PS + TV + stik di Pematang Reba. Antar jemput unit gratis untuk sekitar Pematang Reba.">
+<link rel="icon" href="img/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06060b;--panel:#10111c;--line:#24283e;--teks:#eef0f8;--redup:#9aa0b8;--biru:#2f7bff;--ungu:#9b5cff;--judul:"Chakra Petch",system-ui,sans-serif;--grad:linear-gradient(100deg,var(--biru),var(--ungu))}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--teks);font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+#bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:9}
+nav{position:sticky;top:0;z-index:8;background:#06060bd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:12px}
+.merek{display:flex;align-items:center;gap:10px;font:700 17px var(--judul);text-transform:uppercase;letter-spacing:.04em}
+.merek img{height:38px}
+.menu{display:flex;gap:24px;font-size:14px;color:var(--redup)}
+.menu a{transition:color .2s}.menu a:hover,.menu a.aktif{color:var(--teks)}
+.btn{position:relative;overflow:hidden;display:inline-block;padding:13px 22px;font:700 14px var(--judul);text-transform:uppercase;letter-spacing:.06em;background:var(--grad);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:transform .2s}
+.btn::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#fff6,transparent);transition:left .5s}
+.btn:hover{transform:translateY(-2px)}.btn:hover::after{left:120%}
+.btn.garis{background:#1b1e31}
+.tombol{display:flex;gap:12px;flex-wrap:wrap}
+
+.hero{position:relative;padding:60px 0 70px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-60px 0 0;background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/46px 100%;mask-image:radial-gradient(70% 70% at 50% 30%,#000,transparent);animation:jalan 6s linear infinite}
+@keyframes jalan{to{transform:translateY(46px)}}
+.cahaya{position:absolute;width:520px;height:520px;border-radius:50%;filter:blur(90px);opacity:.3;pointer-events:none;animation:apung 11s ease-in-out infinite alternate}
+.cahaya.a{background:var(--biru);right:-120px;top:0}.cahaya.b{background:var(--ungu);left:-220px;top:-140px;animation-delay:-5s}
+@keyframes apung{to{transform:translate(-60px,70px) scale(1.15)}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center}
+h1{font:700 clamp(34px,4.9vw,56px)/1.08 var(--judul);text-transform:uppercase;margin:0 0 18px}
+h1 span{display:block;animation:naik .8s cubic-bezier(.2,.8,.2,1) both}
+h1 span:nth-child(2){animation-delay:.12s;background:linear-gradient(90deg,#5aa0ff,#c39bff,#5aa0ff) 0 0/200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:naik .8s .12s cubic-bezier(.2,.8,.2,1) both,kilau 5s linear infinite}
+h1 span:nth-child(3){animation-delay:.24s}
+@keyframes naik{from{opacity:0;transform:translateY(40px)}}
+@keyframes kilau{to{background-position:-200% 0}}
+.hero p{color:var(--redup);max-width:450px;margin:0 0 26px}
+.hero figure{margin:0;transition:transform .15s linear}
+.hero figure img{display:block;width:100%;height:auto;filter:drop-shadow(0 34px 48px #2f7bff66);animation:melayang 5s ease-in-out infinite}
+@keyframes melayang{50%{transform:translateY(-16px) rotate(-1.5deg)}}
+
+.jalur{border-block:1px solid var(--line);background:#0b0c15;overflow:hidden;white-space:nowrap;padding:13px 0;font:700 15px var(--judul);text-transform:uppercase;letter-spacing:.12em;color:#b9c4ff}
+.jalur div{display:inline-block;animation:geser 24s linear infinite}
+.jalur span{margin:0 22px}
+@keyframes geser{to{transform:translateX(-50%)}}
+
+section{padding:70px 0}
+h2{font:700 clamp(27px,4vw,40px) var(--judul);text-transform:uppercase;margin:0 0 6px}
+.ket{color:var(--redup);margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:20px}
+.kartu{background:linear-gradient(180deg,#141629,var(--panel));border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;transition:border-color .25s,box-shadow .25s,translate .25s}
+.kartu:hover{border-color:var(--c,var(--biru));box-shadow:0 20px 50px #0008,0 0 34px color-mix(in srgb,var(--c,var(--biru)) 30%,transparent);translate:0 -6px}
+.panggung{height:230px;display:grid;place-items:center;perspective:900px}
+.boks{position:relative;width:138px;height:180px;transform-style:preserve-3d;animation:putar 7s ease-in-out infinite alternate}
+.kartu:hover .boks{animation-duration:2.4s}
+@keyframes putar{from{transform:rotateX(6deg) rotateY(-34deg)}to{transform:rotateX(6deg) rotateY(26deg)}}
+.sisi{position:absolute;backface-visibility:hidden}
+.depan,.belakang{inset:0;border-radius:6px;background:linear-gradient(150deg,var(--c),#0b0c16 72%);border:1px solid #ffffff30;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+.depan{transform:translateZ(24px)}.belakang{transform:rotateY(180deg) translateZ(24px)}
+.depan b{font:700 46px/1 var(--judul)}.depan small,.belakang small{font:600 10px var(--judul);letter-spacing:.18em;text-transform:uppercase;opacity:.8}
+.depan img{width:54px;align-self:center}
+.kiri,.kanan{width:48px;height:100%;left:45px;background:#0d0e1a;border:1px solid #ffffff24;display:grid;place-items:center;font:700 13px var(--judul);letter-spacing:.2em;writing-mode:vertical-rl}
+.kiri{transform:rotateY(-90deg) translateZ(69px)}.kanan{transform:rotateY(90deg) translateZ(69px)}
+.kartu h3{font:700 22px var(--judul);text-transform:uppercase;margin:8px 0 2px}
+.harga{font:700 34px var(--judul);color:#fff;margin:0 0 10px}
+.kartu ul{list-style:none;padding:0;margin:0 0 20px;color:var(--redup);font-size:14px;flex:1}
+.kartu li::before{content:"✓ ";color:#63e0b5}
+.tarif .kartu{align-items:flex-start}
+.tarif .harga{font-size:44px}.tarif .harga small{font:500 14px Inter,sans-serif;color:var(--redup)}
+.paket{width:100%;border-collapse:collapse;margin:0 0 20px;font-size:14px}
+.paket td{padding:7px 0;border-top:1px solid var(--line);color:var(--redup)}
+.paket td+td{text-align:right;color:var(--teks);font-weight:600}
+.langkah .kartu b{font:700 40px var(--judul);background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.langkah h3{font-size:18px}.langkah p{margin:0;color:var(--redup);font-size:14px}
+.gratis{background:linear-gradient(120deg,#122350,#2a1650);border:1px solid #3a4180;border-radius:24px;padding:40px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.gratis h2 em{font-style:normal;color:#63e0b5}
+footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);font-size:13px}
+.wa-apung{position:fixed;right:18px;bottom:18px;z-index:8;background:#25d366;color:#062b14;font-weight:600;border-radius:40px;padding:13px 20px;box-shadow:0 8px 28px #25d36655;animation:denyut 2.4s infinite}
+@keyframes denyut{0%{box-shadow:0 0 0 0 #25d36688}80%,100%{box-shadow:0 0 0 16px #25d36600}}
+
+/* masuk saat terlihat, keluar lagi saat lewat */
+.js .fx{opacity:0;transform:translateY(46px) scale(.96);transition:opacity .65s ease,transform .75s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+.js .fx.kiri-in{transform:translateX(-60px)}.js .fx.kanan-in{transform:translateX(60px)}
+.js .fx.tampil{opacity:1;transform:none}
+
+@media(max-width:780px){.menu{display:none}.hero{padding:30px 0 50px}.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}section{padding:50px 0}.gratis{padding:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .fx{opacity:1;transform:none}.boks{transform:rotateY(-24deg)}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><div class="wrap">
+  <a class="merek" href="#"><img src="img/logo.png" alt="">Yaskeh Gamestation</a>
+  <div class="menu"><a href="#unit">Unit &amp; Harga</a><a href="#rental">Rental</a><a href="#pesan">Cara Pesan</a><a href="#lokasi">Lokasi</a></div>
+</div></nav>
+
+<header class="hero">
+  <div class="cahaya a"></div><div class="cahaya b"></div>
+  <div class="wrap">
+    <div>
+      <h1><span>Main di sini,</span><span>atau bawa</span><span>pulang PS-nya</span></h1>
+      <p>Rental PS3, PS4, PS5 dan paket full set PS + TV + stik. Antar jemput unit gratis untuk sekitar Pematang Reba.</p>
+      <div class="tombol">
+        <a class="btn" href="#unit">Lihat harga unit</a>
+        <a class="btn garis" href="#rental">Harga rental</a>
+      </div>
+    </div>
+    <figure id="gambar"><img src="img/ps4.webp" alt="Konsol PS4 dengan stik" width="1200" height="600"></figure>
+  </div>
+</header>
+
+<div class="jalur" aria-hidden="true"><div id="teks-jalan"><span>Rental PS</span>✦<span>Jual full set</span>✦<span>Terima beli unit</span>✦<span>Antar jemput gratis</span>✦<span>Pematang Reba</span>✦</div></div>
+
+<section id="unit"><div class="wrap">
+  <div class="fx"><h2>Paket Full Set</h2><p class="ket">Konsol, TV dan stik. Sampai rumah tinggal colok.</p></div>
+  <div class="grid">
+    <article class="kartu fx" style="--c:#2f7bff">
+      <div class="panggung"><div class="boks"></div></div>
+      <h3>PS3 Full Set</h3><p class="harga" data-angka="4500000">Rp4.500.000</p>
+      <ul><li>Unit bekas (second), HEN</li><li>Penyimpanan 512GB</li><li>Sudah termasuk TV dan stik</li><li>Antar gratis sekitar Pematang Reba</li></ul>
+      <a class="btn" data-wa="Halo, saya mau pesan PS3 full set (Rp4.500.000).">Pesan PS3</a>
+    </article>
+    <article class="kartu fx" style="--c:#7b4dff;--d:.12s">
+      <div class="panggung"><div class="boks"></div></div>
+      <h3>PS4 Full Set</h3><p class="harga" data-angka="5500000">Rp5.500.000</p>
+      <ul><li>HEN</li><li>Penyimpanan 512GB</li><li>Sudah termasuk TV dan stik</li><li>Antar gratis sekitar Pematang Reba</li></ul>
+      <a class="btn" data-wa="Halo, saya mau pesan PS4 full set (Rp5.500.000).">Pesan PS4</a>
+    </article>
+    <article class="kartu fx" style="--c:#00b8d4;--d:.24s">
+      <div class="panggung"><div class="boks"></div></div>
+      <h3>PS5 Full Set</h3><p class="harga" data-angka="8000000">Rp8.000.000</p>
+      <ul><li>HEN</li><li>Penyimpanan 1TB</li><li>Sudah termasuk TV dan stik</li><li>Antar gratis sekitar Pematang Reba</li></ul>
+      <a class="btn" data-wa="Halo, saya mau pesan PS5 full set (Rp8.000.000).">Pesan PS5</a>
+    </article>
+  </div>
+</div></section>
+
+<section id="rental" class="tarif"><div class="wrap">
+  <div class="fx"><h2>Main di Lokasi</h2><p class="ket">Bayar per jam, atau ambil paket biar lebih hemat.</p></div>
+  <div class="grid">
+    <div class="kartu fx kiri-in" style="--c:#2f7bff"><h3>PS3</h3><p class="harga">Rp5.000 <small>/ jam</small></p>
+      <table class="paket"><tr><td>Paket 3 jam</td><td>Rp14.000</td></tr><tr><td>Paket 5 jam</td><td>Rp23.000</td></tr></table>
+      <a class="btn garis" data-wa="Halo, PS3 rental masih ada yang kosong?">Booking</a></div>
+    <div class="kartu fx" style="--c:#7b4dff;--d:.12s"><h3>PS4</h3><p class="harga">Rp8.000 <small>/ jam</small></p>
+      <table class="paket"><tr><td>Paket 3 jam</td><td>Rp22.000</td></tr><tr><td>Paket 5 jam</td><td>Rp36.000</td></tr></table>
+      <a class="btn garis" data-wa="Halo, PS4 rental masih ada yang kosong?">Booking</a></div>
+    <div class="kartu fx kanan-in" style="--c:#00b8d4;--d:.24s"><h3>PS5</h3><p class="harga">Rp10.000 <small>/ jam</small></p>
+      <table class="paket"><tr><td>Paket 3 jam</td><td>Rp28.000</td></tr><tr><td>Paket 5 jam</td><td>Rp45.000</td></tr></table>
+      <a class="btn garis" data-wa="Halo, PS5 rental masih ada yang kosong?">Booking</a></div>
+  </div>
+</div></section>
+
+<section id="pesan" class="langkah"><div class="wrap">
+  <div class="fx"><h2>Cara Pesan Unit</h2><p class="ket">Tiga langkah saja.</p></div>
+  <div class="grid">
+    <div class="kartu fx"><b>01</b><h3>Chat WhatsApp</h3><p>Pilih paketnya, lalu tanyakan stok yang tersedia.</p></div>
+    <div class="kartu fx" style="--d:.12s"><b>02</b><h3>Cek unit</h3><p>Lihat dan coba unit sebelum sepakat.</p></div>
+    <div class="kartu fx" style="--d:.24s"><b>03</b><h3>Antar gratis</h3><p>Unit diantar untuk sekitar Pematang Reba, kwitansi diberikan.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="gratis fx">
+    <div><h2>Antar jemput <em>gratis</em></h2><p class="ket" style="margin:0">Untuk unit di sekitar Pematang Reba. Mau jual PS kamu? Bisa kami jemput dan cek dulu.</p></div>
+    <a class="btn" data-wa="Halo, saya mau jual PS. Tipe dan kelengkapannya: ">Tawarkan unit</a>
+  </div>
+</div></section>
+
+<section id="lokasi"><div class="wrap">
+  <div class="fx"><h2>Lokasi</h2><p class="ket">Jl. Lintas Timur, Pematang Reba<br>WhatsApp 0813-8465-0450</p>
+    <div class="tombol">
+      <a class="btn" data-wa="Halo Yaskeh Gamestation, saya mau tanya.">Chat sekarang</a>
+      <a class="btn garis" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Lintas+Timur+Pematang+Reba">Buka Maps</a>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">&copy; 2027 Yaskeh Gamestation. PlayStation adalah merek dagang Sony Interactive Entertainment; toko ini usaha independen.</div></footer>
+<a class="wa-apung" data-wa="Halo Yaskeh Gamestation, saya mau tanya.">WhatsApp</a>
+
+<script>
+  document.documentElement.classList.add("js");
+  const semua = s => document.querySelectorAll(s);
+  semua("[data-wa]").forEach(a => {
+    a.href = "https://wa.me/6281384650450?text=" + encodeURIComponent(a.dataset.wa);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  // boks 3D
+  semua(".boks").forEach((b, i) => {
+    const n = "PS" + (i + 3);
+    b.innerHTML = `<div class="sisi depan"><small>Full set</small><img src="img/logo.png" alt=""><b>${n}</b></div>
+      <div class="sisi belakang"><small>Yaskeh Gamestation</small><small>TV + stik</small></div>
+      <div class="sisi kiri">${n}</div><div class="sisi kanan">YASKEH</div>`;
+  });
+
+  const jalan = document.getElementById("teks-jalan");
+  jalan.innerHTML += jalan.innerHTML;
+
+  // masuk-keluar saat scroll; hitung naik harga setiap kali kartu masuk
+  const hitung = el => {
+    const akhir = +el.dataset.angka, mulai = performance.now();
+    const maju = t => {
+      const p = Math.min(1, (t - mulai) / 900);
+      el.textContent = "Rp" + (Math.round(akhir * (1 - (1 - p) ** 3) / 1000) * 1000).toLocaleString("id-ID");
+      if (p < 1) requestAnimationFrame(maju);
+    };
+    requestAnimationFrame(maju);
+    setTimeout(() => el.textContent = "Rp" + akhir.toLocaleString("id-ID"), 1000);
+  };
+  const lihat = new IntersectionObserver(es => es.forEach(e => {
+    const baru = e.isIntersecting && !e.target.classList.contains("tampil");
+    if (e.intersectionRatio >= .12) {
+      if (baru) e.target.querySelectorAll("[data-angka]").forEach(hitung);
+      e.target.classList.add("tampil");
+    } else if (!e.isIntersecting) e.target.classList.remove("tampil");
+  }), { threshold: [0, .12] });
+  semua(".fx").forEach(x => lihat.observe(x));
+
+  // garis progres, parallax, menu aktif
+  const bar = document.getElementById("bar"), gambar = document.getElementById("gambar");
+  const gulir = () => {
+    const y = scrollY, maks = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${maks ? y / maks : 0})`;
+    if (y < 800) gambar.style.transform = `translateY(${y * .14}px) scale(${1 - y / 5000})`;
+    let aktif = "";
+    semua("section[id]").forEach(s => { if (s.getBoundingClientRect().top < innerHeight / 3) aktif = "#" + s.id; });
+    semua(".menu a").forEach(a => a.classList.toggle("aktif", a.getAttribute("href") === aktif));
+  };
+  addEventListener("scroll", gulir, { passive: true });
+  gulir();
+</script>
+</body>
+</html>
