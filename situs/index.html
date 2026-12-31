@@ -11,7 +11,7 @@
 :root{--bg:#06060b;--panel:#10111c;--line:#24283e;--teks:#eef0f8;--redup:#9aa0b8;--biru:#2f7bff;--ungu:#9b5cff;--judul:"Chakra Petch",system-ui,sans-serif;--grad:linear-gradient(100deg,var(--biru),var(--ungu))}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--teks);font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+body{margin:0;background:var(--bg);color:var(--teks);font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
 #bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--grad);transform-origin:left;transform:scaleX(0);z-index:9}
@@ -96,9 +96,6 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
 .hero figure{position:relative;perspective:900px}
 .hero figure img{transform-style:preserve-3d}
 .miring{transition:transform .25s ease;will-change:transform}
-.cincin{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px dashed #5a7bff55;animation:spin 26s linear infinite;z-index:-1}
-.cincin+.cincin{width:70%;border-color:#c06bff55;animation-duration:18s;animation-direction:reverse}
-@keyframes spin{to{rotate:360deg}}
 .ikon{position:absolute;font:700 34px var(--judul);opacity:.75;text-shadow:0 0 18px currentColor;animation:terbang 6s ease-in-out infinite alternate}
 @keyframes terbang{to{transform:translateY(-26px) rotate(28deg)}}
 h2{position:relative;display:inline-block}
@@ -115,6 +112,13 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:0;bac
 .diam *,.diam *::before,.diam *::after{animation:none!important;transition:none!important}
 .diam .fx{opacity:1!important;transform:none!important}
 .diam #latar{display:none}
+.galeri{display:grid;grid-template-columns:1fr 1.7fr;gap:14px;margin-bottom:12px}
+.galeri figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.galeri img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .8s}
+.galeri figure:hover img{transform:scale(1.08)}
+.galeri .tegak{grid-row:span 3;align-self:start;position:sticky;top:86px}.galeri .tegak img{aspect-ratio:auto;height:auto}
+.kredit{color:var(--redup);font-size:12px;margin:0 0 20px}
+@media(max-width:700px){.galeri{grid-template-columns:1fr}.galeri .tegak{grid-row:auto;position:static}.galeri .tegak img{aspect-ratio:3/4}}
 </style>
 </head>
 <body>
@@ -122,7 +126,7 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:0;bac
 <div id="bar"></div>
 <nav><div class="wrap">
   <a class="merek" href="#"><img src="img/logo.png" alt="">Yaskeh Gamestation</a>
-  <div class="menu"><a href="#unit">Unit &amp; Harga</a><a href="#rental">Rental</a><a href="#sewa">Sewa</a><a href="#pesan">Cara Pesan</a><a href="#lokasi">Lokasi</a></div>
+  <div class="menu"><a href="#game">GTA VI</a><a href="#unit">Unit &amp; Harga</a><a href="#rental">Rental</a><a href="#sewa">Sewa</a><a href="#pesan">Cara Pesan</a><a href="#lokasi">Lokasi</a></div>
 </div></nav>
 
 <header class="hero">
@@ -136,7 +140,7 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:0;bac
         <a class="btn garis" href="#rental">Harga rental</a>
       </div>
     </div>
-    <figure id="gambar"><i class="cincin"></i><i class="cincin"></i>
+    <figure id="gambar">
       <span class="ikon" style="left:4%;top:4%;color:#5ee7c0">△</span><span class="ikon" style="right:6%;top:0;color:#ff6b8a;animation-delay:-2s">○</span>
       <span class="ikon" style="left:12%;bottom:-6%;color:#6aa8ff;animation-delay:-3s">✕</span><span class="ikon" style="right:2%;bottom:6%;color:#e58bff;animation-delay:-4s">□</span><img src="img/ps4.webp" alt="Konsol PS4 dengan stik" width="1200" height="600"></figure>
   </div>
@@ -145,6 +149,18 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:0;bac
 <div class="jalur" aria-hidden="true"><div id="teks-jalan"><span>Rental PS</span>✦<span>Jual full set</span>✦<span>Terima beli unit</span>✦<span>Antar jemput gratis</span>✦<span>Pematang Reba</span>✦</div></div>
 
 <div class="jalur balik" aria-hidden="true"><div><span>PS3</span>✦<span>PS4</span>✦<span>PS5</span>✦<span>TV 32 inci</span>✦<span>Stik</span>✦<span>PS3</span>✦<span>PS4</span>✦<span>PS5</span>✦<span>TV 32 inci</span>✦<span>Stik</span>✦<span>PS3</span>✦<span>PS4</span>✦<span>PS5</span>✦<span>TV 32 inci</span>✦<span>Stik</span>✦<span>PS3</span>✦<span>PS4</span>✦<span>PS5</span>✦<span>TV 32 inci</span>✦<span>Stik</span>✦</div></div>
+
+<section id="game"><div class="wrap">
+  <div class="fx"><h2>GTA VI</h2><p class="ket">Game terbaru dari Rockstar, hanya untuk PS5. Tanya ketersediaannya sebelum datang.</p></div>
+  <div class="galeri">
+    <figure class="fx kiri-in tegak"><img src="img/game/poster.webp" alt="Poster resmi GTA VI" loading="lazy"></figure>
+    <figure class="fx kanan-in"><img src="img/game/kota.webp" alt="Ilustrasi GTA VI: dua tokoh dengan latar kota" loading="lazy"></figure>
+    <figure class="fx kanan-in" style="--d:.12s"><img src="img/game/senja.webp" alt="Ilustrasi GTA VI: suasana senja" loading="lazy"></figure>
+    <figure class="fx kanan-in" style="--d:.24s"><img src="img/game/jalan.webp" alt="Ilustrasi GTA VI: di pinggir jalan" loading="lazy"></figure>
+  </div>
+  <p class="kredit">Gambar: materi promosi resmi GTA VI &copy; Rockstar Games.</p>
+  <a class="btn" data-wa="Halo, GTA VI bisa dimainkan di PS5 rental? Kapan ada yang kosong?">Tanya GTA VI</a>
+</div></section>
 
 <section id="unit"><div class="wrap">
   <div class="fx"><h2>Paket Full Set</h2><p class="ket">Konsol, TV dan stik. Sampai rumah tinggal colok.</p></div>
@@ -215,10 +231,10 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:0;bac
 </div></section>
 
 <section id="lokasi"><div class="wrap">
-  <div class="fx"><h2>Lokasi</h2><p class="ket">Jl. Lintas Timur, Pematang Reba<br>WhatsApp 0813-8465-0450<br>Instagram <a href="https://www.instagram.com/yaskeh.playstation_/" target="_blank" rel="noopener">@yaskeh.playstation_</a></p>
+  <div class="fx"><h2>Lokasi</h2><p class="ket">Jl. Indragiri, samping RSUD Indrasari<br>Pematang Reba, Rengat Barat, Indragiri Hulu<br>WhatsApp 0813-8465-0450<br>Instagram <a href="https://www.instagram.com/yaskeh.playstation_/" target="_blank" rel="noopener">@yaskeh.playstation_</a></p>
     <div class="tombol">
       <a class="btn" data-wa="Halo Yaskeh Gamestation, saya mau tanya.">Chat sekarang</a>
-      <a class="btn garis" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Lintas+Timur+Pematang+Reba">Buka Maps</a>
+      <a class="btn garis" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Indragiri+samping+RSUD+Indrasari+Pematang+Reba+Rengat+Barat">Buka Maps</a>
     </div>
   </div>
 </div></section>

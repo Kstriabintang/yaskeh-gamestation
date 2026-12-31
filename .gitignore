@@ -2,3 +2,4 @@ internal/
 .wrangler/
 node_modules/
 .dev.vars
+situs/img/game/
