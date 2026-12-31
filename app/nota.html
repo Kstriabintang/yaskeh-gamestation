@@ -35,6 +35,7 @@ input,select{font:inherit;width:100%;min-width:0;padding:9px 11px;border-radius:
 .merek{display:flex;gap:12px;align-items:center}
 .merek img{width:56px;height:56px;object-fit:contain;background:#0b0b10;border-radius:10px;padding:7px}
 .merek strong{font-size:19px}
+.nota header>div:first-child{flex:1;min-width:0}.judul{flex-shrink:0}
 .judul{text-align:right}.judul strong{font-size:21px;letter-spacing:.12em;color:#2b3490}
 .pihak{display:flex;justify-content:space-between;gap:16px;margin:13px 0}
 .pihak b{display:block;font-size:15px}
@@ -44,11 +45,14 @@ table{width:100%;border-collapse:collapse}
 .daftar td{padding:7px 8px;border-bottom:1px solid #d9dbea;vertical-align:top}
 .r{text-align:right!important;white-space:nowrap}
 .bawah{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:11px}
+.ruang{display:flex;height:58px;align-items:flex-end;justify-content:center}.ruang img{max-height:58px;max-width:100%}
+dialog{border:0;border-radius:14px;padding:16px;background:#181b31;color:#eef0ff;width:min(560px,94vw)}dialog::backdrop{background:#000b}
+dialog canvas{display:block;width:100%;aspect-ratio:5/2;background:#fff;border-radius:10px;touch-action:none;margin:10px 0}
 .bilang{font-style:italic;font-weight:600}
 .jumlah td{padding:4px 8px}
 .jumlah .tebal td{font-size:15px;font-weight:800;border-block:2px solid #2b3490}
 .ttd{display:flex;justify-content:space-between;margin-top:18px;text-align:center}
-.ttd div{width:36%}.ttd p{margin:56px 0 0;border-top:1px solid #14162b;min-height:20px}
+.ttd div{width:36%}.ttd p{margin:0;border-top:1px solid #14162b;min-height:20px}
 .ttd div[hidden]+div{margin-left:auto}
 @media(max-width:640px){.form{grid-template-columns:1fr}.item{grid-template-columns:1fr 1fr}.item .b-nama,.item .b-ket{grid-column:1/-1}.nota{padding:14px;font-size:11.5px}.bawah{grid-template-columns:1fr}}
 .panel{animation:masuk .5s cubic-bezier(.2,.8,.2,1) both}.panel+.panel{animation-delay:.08s}
@@ -92,6 +96,8 @@ input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus
       <button class="utama" id="simpan">Simpan</button>
       <button id="cInvoice">Cetak Invoice (PDF)</button>
       <button id="cKwitansi">Cetak Kwitansi (PDF)</button>
+      <button id="bukaTtd">Tanda tangan di layar</button>
+      <button id="hapusTtd" hidden>Hapus tanda tangan</button>
       <button id="baru">Nota baru</button>
       <span id="pesan" role="status"></span>
     </div>
@@ -104,7 +110,7 @@ input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus
 
   <section class="nota">
     <header>
-      <div class="merek"><img src="/img/logo.png" alt=""><div><strong>Yaskeh Gamestation</strong><small>Rental PS dan jual beli PlayStation</small><small>Jl. Indragiri, samping RSUD Indrasari, Pematang Reba, Rengat Barat, Indragiri Hulu · WA 0813-8465-0450</small></div></div>
+      <div class="merek"><img src="/img/logo.png" alt=""><div><strong>Yaskeh Gamestation</strong><small>Rental PS dan jual beli PlayStation</small><small>Jl. Indragiri, samping RSUD Indrasari, Pematang Reba</small><small>Rengat Barat, Indragiri Hulu · WA 0813-8465-0450</small></div></div>
       <div class="judul"><strong id="vJudul"></strong><small id="vNomor"></small><small id="vTanggal"></small></div>
     </header>
     <div class="pihak"><div><small id="lPihak"></small><b id="vNama"></b><small id="vHp"></small></div><span class="cap" id="vCap"></span></div>
@@ -114,11 +120,15 @@ input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus
       <table class="jumlah" id="vJumlah"></table>
     </div>
     <div class="ttd">
-      <div id="kotakBayar">Yang membayar<p id="bayar"></p></div>
-      <div><span id="lTerima"></span><p id="terima"></p></div>
+      <div id="kotakBayar">Yang membayar<span class="ruang" id="rBayar"></span><p id="bayar"></p></div>
+      <div><span id="lTerima"></span><span class="ruang" id="rTerima"></span><p id="terima"></p></div>
     </div>
   </section>
 </main>
+<dialog id="pad"><b>Tanda tangan pihak toko</b><br><small>Pemilik membaca nota dulu, lalu menandatangani sendiri di kotak ini.</small>
+  <canvas width="600" height="240"></canvas>
+  <div class="baris-tombol"><button class="utama" id="pakaiTtd">Pakai</button><button id="ulangTtd">Ulangi</button><button id="batalTtd">Batal</button></div>
+</dialog>
 <script>
 const TOKO = "Yaskeh Gamestation";
 const $ = id => document.getElementById(id);
@@ -135,7 +145,9 @@ const KATALOG = [
   ["Lainnya", [["", "", "", "-"]]],
 ];
 
-let id, semua = [];
+let id, semua = [], ttd = null;
+// tanda tangan hanya berlaku untuk isi nota yang ditandatangani
+const sidik = d => JSON.stringify([d.nama, d.arah, d.potongan, d.barang]);
 
 const satuan = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"];
 function bilang(n) {
@@ -170,6 +182,7 @@ const LABEL = { Lunas: "LUNAS", DP: "BELUM LUNAS (DP)", Belum: "BELUM DIBAYAR" }
 function baca() {
   const d = Object.fromEntries(new FormData(f));
   d.id = id;
+  d.ttd = ttd;
   d.barang = [...$("barang").children].map(b => ({
     nama: b.querySelector(".b-nama").value, ket: b.querySelector(".b-ket").value, kondisi: b.querySelector(".b-kondisi").value,
     qty: b.querySelector(".b-qty").value, harga: b.querySelector(".b-harga").value,
@@ -233,6 +246,10 @@ function tampil() {
   $("lTerima").textContent = kw ? "Penerima" : "Hormat kami";
   $("bayar").textContent = beli ? TOKO : d.nama;
   $("terima").textContent = kw && beli ? d.nama : TOKO;
+  const sah = ttd && ttd.sidik === sidik(d) && ttd.gambar.startsWith("data:image/png;base64,");
+  $("rBayar").replaceChildren(); $("rTerima").replaceChildren();
+  if (sah) $(kw && beli ? "rBayar" : "rTerima").append(buat("img", { src: ttd.gambar, alt: "Tanda tangan", onload: ukurKertas }));
+  $("hapusTtd").hidden = !sah;
   ukurKertas();
 }
 
@@ -249,6 +266,7 @@ function ukurKertas() {
 
 function buka(d) {
   f.reset();
+  ttd = d?.ttd || null;
   $("barang").replaceChildren();
   if (d) {
     id = d.id;
@@ -347,6 +365,19 @@ f.addEventListener("submit", e => e.preventDefault());
 $("lunas").onclick = () => { f.dibayar.value = hitung(baca()).total; jenis = "kwitansi"; tampil(); };
 $("kosongBayar").onclick = () => { f.dibayar.value = ""; jenis = "invoice"; tampil(); };
 $("simpan").onclick = simpan;
+
+const pad = $("pad"), kanvas = pad.querySelector("canvas"), pena = kanvas.getContext("2d");
+let menulis = false, coretan = 0;
+const titik = e => { const r = kanvas.getBoundingClientRect(); return [(e.clientX - r.left) * kanvas.width / r.width, (e.clientY - r.top) * kanvas.height / r.height]; };
+const bersih = () => { pena.clearRect(0, 0, kanvas.width, kanvas.height); coretan = 0; };
+kanvas.onpointerdown = e => { menulis = true; kanvas.setPointerCapture(e.pointerId); pena.beginPath(); pena.moveTo(...titik(e)); };
+kanvas.onpointermove = e => { if (!menulis) return; pena.lineWidth = 4; pena.lineCap = pena.lineJoin = "round"; pena.strokeStyle = "#101a5c"; pena.lineTo(...titik(e)); pena.stroke(); coretan++; };
+kanvas.onpointerup = kanvas.onpointercancel = () => { menulis = false; };
+$("bukaTtd").onclick = () => { if (!baca().barang.length) return pesan("Isi barang dulu."); bersih(); pad.showModal(); };
+$("ulangTtd").onclick = bersih;
+$("batalTtd").onclick = () => pad.close();
+$("pakaiTtd").onclick = () => { if (coretan < 10) return; ttd = { gambar: kanvas.toDataURL("image/png"), sidik: sidik(baca()), waktu: new Date().toISOString() }; pad.close(); tampil(); };
+$("hapusTtd").onclick = () => { ttd = null; tampil(); };
 $("cInvoice").onclick = () => cetak("invoice");
 $("cKwitansi").onclick = () => cetak("kwitansi");
 $("baru").onclick = () => { if (confirm("Kosongkan isian? Yang belum disimpan akan hilang.")) { pesan(""); buka(); } };

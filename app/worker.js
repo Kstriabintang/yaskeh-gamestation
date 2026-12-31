@@ -71,7 +71,7 @@ export default {
         const teks = await req.text();
         let d;
         try { d = JSON.parse(teks); } catch { return json({ error: "data rusak" }, 400); }
-        if (teks.length > 20000 || typeof d.id !== "string" || !Array.isArray(d.barang)) return json({ error: "data tidak sah" }, 400);
+        if (teks.length > 150000 || typeof d.id !== "string" || !Array.isArray(d.barang)) return json({ error: "data tidak sah" }, 400);
         await env.DB.prepare("INSERT INTO nota (id, isi, diubah) VALUES (?1, ?2, ?3) ON CONFLICT(id) DO UPDATE SET isi = ?2, diubah = ?3")
           .bind(d.id, teks, Date.now()).run();
         return json({ ok: true });

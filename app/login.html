@@ -22,9 +22,10 @@ h1{font:700 23px "Chakra Petch",system-ui,sans-serif;text-transform:uppercase;le
 p{margin:0 0 22px;color:#9aa0b8;font-size:14px}
 label{display:block;text-align:left;font-size:13px;color:#aab0d0;margin-bottom:6px}
 .isian{position:relative;margin-bottom:16px}
-input{width:100%;font:inherit;padding:13px 86px 13px 14px;border-radius:11px;border:1px solid #343963;background:#090a12;color:#fff;transition:border-color .2s,box-shadow .2s}
+input{width:100%;font:inherit;padding:13px 56px 13px 14px;border-radius:11px;border:1px solid #343963;background:#090a12;color:#fff;transition:border-color .2s,box-shadow .2s}
 input:focus{outline:0;border-color:#5b6cff;box-shadow:0 0 0 3px #5b6cff44}
-.lihat{position:absolute;right:6px;top:50%;translate:0 -50%;background:#1b1e31;border:0;border-radius:8px;color:#aab0d0;padding:7px 10px;font-size:12px;cursor:pointer}
+.lihat{position:absolute;right:6px;top:50%;translate:0 -50%;background:#1b1e31;border:0;border-radius:8px;color:#aab0d0;padding:6px 9px;cursor:pointer;display:grid;place-items:center}
+.coret{display:none}[aria-pressed="true"] .coret{display:block}
 .masuk{width:100%;border:0;cursor:pointer;padding:13px;color:#fff;font:700 15px "Chakra Petch",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;border-radius:11px;background:linear-gradient(100deg,#2f7bff,#9b5cff);transition:transform .15s,filter .2s}
 .masuk:hover{transform:translateY(-2px);filter:brightness(1.15)}
 .salah{margin:0 0 16px;padding:9px 12px;border-radius:9px;background:#4a1f2c;color:#ffb0c0;font-size:13px;animation:goyang .4s}
@@ -43,14 +44,14 @@ a{display:inline-block;margin-top:18px;color:#8b90b0;font-size:13px}
   <label for="p">Password</label>
   <div class="isian">
     <input id="p" name="password" type="password" required autofocus autocomplete="current-password">
-    <button type="button" class="lihat" id="lihat">Lihat</button>
+    <button type="button" class="lihat" id="lihat" aria-label="Tampilkan password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="coret" d="M4 4l16 16"/></svg></button>
   </div>
   <button class="masuk">Masuk</button>
   <a href="/">← Kembali ke situs</a>
 </form>
 <script>
   const p = document.getElementById("p"), b = document.getElementById("lihat");
-  b.onclick = () => { const buka = p.type === "password"; p.type = buka ? "text" : "password"; b.textContent = buka ? "Tutup" : "Lihat"; p.focus(); };
+  b.onclick = () => { const buka = p.type === "password"; p.type = buka ? "text" : "password"; b.setAttribute("aria-pressed", buka); b.setAttribute("aria-label", buka ? "Sembunyikan password" : "Tampilkan password"); p.focus(); };
 </script>
 </body>
 </html>
