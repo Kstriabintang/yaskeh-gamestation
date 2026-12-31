@@ -91,13 +91,14 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
 
 @media(max-width:780px){.menu{display:none}.hero{padding:30px 0 50px}.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}section{padding:50px 0}.gratis{padding:26px}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .fx{opacity:1;transform:none}.boks{transform:rotateY(-24deg)}}
+.paket{margin-top:12px}.paket td{font-size:15px;padding:11px 0}
 </style>
 </head>
 <body>
 <div id="bar"></div>
 <nav><div class="wrap">
   <a class="merek" href="#"><img src="img/logo.png" alt="">Yaskeh Gamestation</a>
-  <div class="menu"><a href="#unit">Unit &amp; Harga</a><a href="#rental">Rental</a><a href="#pesan">Cara Pesan</a><a href="#lokasi">Lokasi</a></div>
+  <div class="menu"><a href="#unit">Unit &amp; Harga</a><a href="#rental">Rental</a><a href="#sewa">Sewa</a><a href="#pesan">Cara Pesan</a><a href="#lokasi">Lokasi</a></div>
 </div></nav>
 
 <header class="hero">
@@ -142,18 +143,31 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
 </div></section>
 
 <section id="rental" class="tarif"><div class="wrap">
-  <div class="fx"><h2>Main di Lokasi</h2><p class="ket">Bayar per jam, atau ambil paket biar lebih hemat.</p></div>
+  <div class="fx"><h2>Main di Lokasi</h2><p class="ket">Bayar per jam.</p></div>
   <div class="grid">
-    <div class="kartu fx kiri-in" style="--c:#2f7bff"><h3>PS3</h3><p class="harga">Rp5.000 <small>/ jam</small></p>
-      <table class="paket"><tr><td>Paket 3 jam</td><td>Rp14.000</td></tr><tr><td>Paket 5 jam</td><td>Rp23.000</td></tr></table>
+    <div class="kartu fx kiri-in" style="--c:#2f7bff"><h3>PS3</h3><p class="harga">Rp5.000 <small>/ jam</small></p><p class="ket" style="flex:1;margin:0 0 18px">Main di tempat kami.</p>
       <a class="btn garis" data-wa="Halo, PS3 rental masih ada yang kosong?">Booking</a></div>
-    <div class="kartu fx" style="--c:#7b4dff;--d:.12s"><h3>PS4</h3><p class="harga">Rp8.000 <small>/ jam</small></p>
-      <table class="paket"><tr><td>Paket 3 jam</td><td>Rp22.000</td></tr><tr><td>Paket 5 jam</td><td>Rp36.000</td></tr></table>
+    <div class="kartu fx" style="--c:#7b4dff;--d:.12s"><h3>PS4</h3><p class="harga">Rp8.000 <small>/ jam</small></p><p class="ket" style="flex:1;margin:0 0 18px">Main di tempat kami.</p>
       <a class="btn garis" data-wa="Halo, PS4 rental masih ada yang kosong?">Booking</a></div>
-    <div class="kartu fx kanan-in" style="--c:#00b8d4;--d:.24s"><h3>PS5</h3><p class="harga">Rp10.000 <small>/ jam</small></p>
-      <table class="paket"><tr><td>Paket 3 jam</td><td>Rp28.000</td></tr><tr><td>Paket 5 jam</td><td>Rp45.000</td></tr></table>
+    <div class="kartu fx kanan-in" style="--c:#00b8d4;--d:.24s"><h3>PS5</h3><p class="harga">Rp10.000 <small>/ jam</small></p><p class="ket" style="flex:1;margin:0 0 18px">Main di tempat kami.</p>
       <a class="btn garis" data-wa="Halo, PS5 rental masih ada yang kosong?">Booking</a></div>
   </div>
+</div></section>
+
+<section id="sewa"><div class="wrap">
+  <div class="fx"><h2>Sewa Bawa Pulang</h2><p class="ket">Main di rumah. Antar jemput gratis area Pematang Reba dan sekitarnya.</p></div>
+  <div class="grid">
+    <div class="kartu fx" style="--c:#ff4fb0;--d:0s"><h3>PS3</h3>
+      <table class="paket"><tr><td>6 jam</td><td>Rp30.000</td></tr><tr><td>12 jam</td><td>Rp50.000</td></tr><tr><td>24 jam</td><td>Rp90.000</td></tr></table><p class="ket" style="flex:1;margin:0 0 18px">Cocok buat santai dan nostalgia.</p>
+      <a class="btn garis" data-wa="Halo, mau sewa PS3 bawa pulang.">Sewa sekarang</a></div>
+    <div class="kartu fx" style="--c:#2f7bff;--d:.12s"><h3>PS4</h3>
+      <table class="paket"><tr><td>6 jam</td><td>Rp40.000</td></tr><tr><td>12 jam</td><td>Rp80.000</td></tr><tr><td>24 jam</td><td>Rp150.000</td></tr></table><p class="ket" style="flex:1;margin:0 0 18px">Grafik lebih halus, paling favorit.</p>
+      <a class="btn garis" data-wa="Halo, mau sewa PS4 bawa pulang.">Sewa sekarang</a></div>
+    <div class="kartu fx" style="--c:#9b5cff;--d:.24s"><h3>Tambah TV 32"</h3>
+      <table class="paket"><tr><td>6 jam</td><td>Rp10.000</td></tr><tr><td>12 jam</td><td>Rp20.000</td></tr><tr><td>24 jam</td><td>Rp30.000</td></tr></table><p class="ket" style="flex:1;margin:0 0 18px">TV Full HD, tinggal colok.</p>
+      <a class="btn garis" data-wa="Halo, mau sewa PS sekalian TV 32 inch.">Sewa sekarang</a></div>
+  </div>
+  <div class="kartu fx" style="margin-top:20px"><h3>Syarat sewa</h3><p class="ket" style="margin:0">1. KTP &nbsp; 2. BPKB motor &nbsp; 3. Wajib foto serah terima barang</p></div>
 </div></section>
 
 <section id="pesan" class="langkah"><div class="wrap">
@@ -173,7 +187,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
 </div></section>
 
 <section id="lokasi"><div class="wrap">
-  <div class="fx"><h2>Lokasi</h2><p class="ket">Jl. Lintas Timur, Pematang Reba<br>WhatsApp 0813-8465-0450</p>
+  <div class="fx"><h2>Lokasi</h2><p class="ket">Jl. Lintas Timur, Pematang Reba<br>WhatsApp 0813-8465-0450<br>Instagram <a href="https://www.instagram.com/yaskeh.playstation_/" target="_blank" rel="noopener">@yaskeh.playstation_</a></p>
     <div class="tombol">
       <a class="btn" data-wa="Halo Yaskeh Gamestation, saya mau tanya.">Chat sekarang</a>
       <a class="btn garis" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Lintas+Timur+Pematang+Reba">Buka Maps</a>

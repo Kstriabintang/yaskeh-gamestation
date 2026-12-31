@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nota - Yaskeh Gamestation</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#0e1020;color:#eef0ff;font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:880px;margin:0 auto;padding:18px 14px 60px}
+h1{font-size:20px;margin:0}
+.atas{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+button{font:600 14px inherit;font-family:inherit;border:0;border-radius:9px;padding:10px 15px;background:#262a47;color:#fff;cursor:pointer}
+button.utama{background:#5b6cff}button.hijau{background:#157f55}button.merah{background:#6d2a40}
+button.kecil{padding:7px 11px;font-size:13px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.baris-tombol{display:flex;gap:8px;flex-wrap:wrap}
+.panel{background:#181b31;border-radius:14px;padding:16px;margin-bottom:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.penuh{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#aab0d0;min-width:0}
+input,select{font:inherit;width:100%;min-width:0;padding:9px 11px;border-radius:8px;border:1px solid #343963;background:#0e1020;color:#fff}
+.item{display:grid;grid-template-columns:2.2fr 1.6fr 1fr .7fr 1.2fr auto;gap:6px;margin-bottom:8px}
+.status{display:inline-block;border-radius:6px;padding:2px 10px;font-weight:700;font-size:12px}
+.Lunas{background:#12402d;color:#6ee7b0}.DP{background:#48390f;color:#ffd76a}.Belum{background:#4a1f2c;color:#ff9db0}
+.riwayat div.r1{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid #2a2e4d;padding:11px 0;align-items:center}
+.riwayat small{display:block;color:#aab0d0}
+
+.nota{background:#fff;color:#14162b;border-radius:12px;padding:24px;font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact;overflow-x:auto}
+.nota p{margin:4px 0}
+.nota small{display:block;color:#5c6079;font-size:11.5px}
+.nota header{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid #2b3490;padding-bottom:12px}
+.merek{display:flex;gap:12px;align-items:center}
+.merek img{width:56px;height:56px;object-fit:contain;background:#0b0b10;border-radius:10px;padding:7px}
+.merek strong{font-size:19px}
+.judul{text-align:right}.judul strong{font-size:21px;letter-spacing:.12em;color:#2b3490}
+.pihak{display:flex;justify-content:space-between;gap:16px;margin:13px 0}
+.pihak b{display:block;font-size:15px}
+.cap{align-self:center;border:2px solid #2b3490;color:#2b3490;font-weight:800;letter-spacing:.08em;padding:2px 12px;border-radius:6px;white-space:nowrap}
+table{width:100%;border-collapse:collapse}
+.daftar th{background:#2b3490;color:#fff;text-align:left;padding:7px 8px;font-size:11.5px}
+.daftar td{padding:7px 8px;border-bottom:1px solid #d9dbea;vertical-align:top}
+.r{text-align:right!important;white-space:nowrap}
+.bawah{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin-top:11px}
+.bilang{font-style:italic;font-weight:600}
+.jumlah td{padding:4px 8px}
+.jumlah .tebal td{font-size:15px;font-weight:800;border-block:2px solid #2b3490}
+.ttd{display:flex;justify-content:space-between;margin-top:18px;text-align:center}
+.ttd div{width:36%}.ttd p{margin:56px 0 0;border-top:1px solid #14162b;min-height:20px}
+.ttd div[hidden]+div{margin-left:auto}
+@media(max-width:640px){.form{grid-template-columns:1fr}.item{grid-template-columns:1fr 1fr}.item .b-nama,.item .b-ket{grid-column:1/-1}.nota{padding:14px;font-size:11.5px}.bawah{grid-template-columns:1fr}}
+@media print{
+  body{background:#fff}main{padding:0;max-width:none}
+  main>*:not(.nota){display:none}
+  .nota{margin:0;padding:0;border-radius:0;font-size:13px;overflow:visible}
+  .bawah{grid-template-columns:1.4fr 1fr}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="atas">
+    <h1>Nota Yaskeh Gamestation</h1>
+    <div class="baris-tombol"><button id="tabBuat" class="utama">Buat / Ubah</button><button id="tabRiwayat">Riwayat</button></div>
+  </div>
+
+  <div id="buat">
+    <form class="panel form" id="f">
+      <label>Nama pelanggan<input name="nama" autocomplete="off"></label>
+      <label>No. HP<input name="hp" inputmode="tel" autocomplete="off"></label>
+      <label>Tanggal<input type="date" name="tanggal"></label>
+      <label>Transaksi<select name="arah"><option value="jual">Toko menjual / menyewakan</option><option value="beli">Toko membeli dari pelanggan</option></select></label>
+      <label class="penuh">Tambah dari daftar harga<select id="katalog"></select></label>
+      <div class="penuh" id="barang"></div>
+      <label>Potongan (Rp)<input type="number" name="potongan" min="0"></label>
+      <label>Sudah dibayar (Rp)<input type="number" name="dibayar" min="0" placeholder="0 = belum dibayar"></label>
+      <label>Cara bayar<select name="cara"><option>Tunai</option><option>Transfer</option><option>QRIS</option></select></label>
+      <label>Garansi<input name="garansi"></label>
+      <label class="penuh">Catatan / jaminan sewa / rekening<input name="catatan"></label>
+      <div class="penuh baris-tombol"><button type="button" class="hijau" id="lunas">Tandai lunas</button><button type="button" id="kosongBayar">Belum dibayar</button><span id="info" class="status"></span></div>
+    </form>
+    <div class="panel baris-tombol">
+      <button class="utama" id="simpan">Simpan</button>
+      <button id="cInvoice">Cetak Invoice (PDF)</button>
+      <button id="cKwitansi">Cetak Kwitansi (PDF)</button>
+      <button id="baru">Nota baru</button>
+      <span id="pesan" role="status"></span>
+    </div>
+  </div>
+
+  <div id="riwayat" class="panel riwayat" hidden>
+    <input id="cari" placeholder="Cari nama atau nomor">
+    <div id="daftarNota"></div>
+  </div>
+
+  <section class="nota">
+    <header>
+      <div class="merek"><img src="/img/logo.png" alt=""><div><strong>Yaskeh Gamestation</strong><small>Rental PS dan jual beli PlayStation</small><small>Jl. Lintas Timur, Pematang Reba · WA 0813-8465-0450</small></div></div>
+      <div class="judul"><strong id="vJudul"></strong><small id="vNomor"></small><small id="vTanggal"></small></div>
+    </header>
+    <div class="pihak"><div><small id="lPihak"></small><b id="vNama"></b><small id="vHp"></small></div><span class="cap" id="vCap"></span></div>
+    <table class="daftar"><thead><tr><th>No</th><th>Barang / Layanan</th><th>Kondisi</th><th class="r">Jml</th><th class="r">Harga</th><th class="r">Subtotal</th></tr></thead><tbody id="vBarang"></tbody></table>
+    <div class="bawah">
+      <div><small id="lBilang"></small><p class="bilang" id="vBilang"></p><p id="vCara"></p><p id="vGaransi"></p><p id="vCatatan"></p></div>
+      <table class="jumlah" id="vJumlah"></table>
+    </div>
+    <div class="ttd">
+      <div id="kotakBayar">Yang membayar<p id="bayar"></p></div>
+      <div><span id="lTerima"></span><p id="terima"></p></div>
+    </div>
+  </section>
+</main>
+<script>
+const TOKO = "Yaskeh Gamestation";
+const $ = id => document.getElementById(id);
+const f = $("f");
+const rp = n => "Rp" + n.toLocaleString("id-ID");
+const buat = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+
+// daftar harga: [kelompok, [nama, harga, keterangan, kondisi]]
+const KATALOG = [
+  ["Jual full set", [["Full set PS3 HEN 512GB", 4500000, "Termasuk TV + stik", "Bekas"], ["Full set PS4 HEN 512GB", 5500000, "Termasuk TV + stik", "Bekas"], ["Full set PS5 HEN 1TB", 8000000, "Termasuk TV + stik", "-"]]],
+  ["Main di lokasi (per jam)", [["Rental PS3 per jam", 5000], ["Rental PS4 per jam", 8000], ["Rental PS5 per jam", 10000]]],
+  ["Sewa bawa pulang", [["Sewa PS3 6 jam", 30000], ["Sewa PS3 12 jam", 50000], ["Sewa PS3 24 jam", 90000], ["Sewa PS4 6 jam", 40000], ["Sewa PS4 12 jam", 80000], ["Sewa PS4 24 jam", 150000]]],
+  ["Tambahan TV 32 inci", [["Sewa TV 32 inci 6 jam", 10000], ["Sewa TV 32 inci 12 jam", 20000], ["Sewa TV 32 inci 24 jam", 30000]]],
+  ["Lainnya", [["", "", "", "-"]]],
+];
+
+let id, semua = [];
+
+const satuan = ["", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan", "sembilan", "sepuluh", "sebelas"];
+function bilang(n) {
+  if (n < 12) return satuan[n];
+  if (n < 20) return bilang(n - 10) + " belas";
+  if (n < 100) return bilang(Math.floor(n / 10)) + " puluh " + bilang(n % 10);
+  if (n < 200) return "seratus " + bilang(n - 100);
+  if (n < 1000) return bilang(Math.floor(n / 100)) + " ratus " + bilang(n % 100);
+  if (n < 2000) return "seribu " + bilang(n - 1000);
+  if (n < 1e6) return bilang(Math.floor(n / 1e3)) + " ribu " + bilang(n % 1e3);
+  if (n < 1e9) return bilang(Math.floor(n / 1e6)) + " juta " + bilang(n % 1e6);
+  return bilang(Math.floor(n / 1e9)) + " miliar " + bilang(n % 1e9);
+}
+const kalimat = n => {
+  if (!n) return "-";
+  const k = bilang(n).replace(/\s+/g, " ").trim() + " rupiah";
+  return k[0].toUpperCase() + k.slice(1);
+};
+const tgl = t => t ? new Date(t + "T00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }) : "";
+const hariIni = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+
+function hitung(d) {
+  const subtotal = d.barang.reduce((s, b) => s + (+b.qty || 0) * (+b.harga || 0), 0);
+  const total = Math.max(0, Math.round(subtotal - (+d.potongan || 0)));
+  const dibayar = Math.min(total, Math.max(0, Math.round(+d.dibayar || 0)));
+  const status = total && dibayar >= total ? "Lunas" : dibayar ? "DP" : "Belum";
+  return { subtotal, total, dibayar, sisa: total - dibayar, status };
+}
+const LABEL = { Lunas: "LUNAS", DP: "BELUM LUNAS (DP)", Belum: "BELUM DIBAYAR" };
+
+function baca() {
+  const d = Object.fromEntries(new FormData(f));
+  d.id = id;
+  d.barang = [...$("barang").children].map(b => ({
+    nama: b.querySelector(".b-nama").value, ket: b.querySelector(".b-ket").value, kondisi: b.querySelector(".b-kondisi").value,
+    qty: b.querySelector(".b-qty").value, harga: b.querySelector(".b-harga").value,
+  })).filter(b => b.nama);
+  return d;
+}
+
+function tambah({ nama = "", ket = "", kondisi = "-", qty = 1, harga = "" } = {}) {
+  const baris = buat("div", { className: "item" });
+  const isi = (kelas, props) => baris.append(Object.assign(buat("input", { className: kelas }), props));
+  isi("b-nama", { value: nama, placeholder: "Nama barang" });
+  isi("b-ket", { value: ket, placeholder: "Keterangan" });
+  const k = buat("select", { className: "b-kondisi" });
+  for (const x of ["-", "Bekas", "Baru"]) k.append(buat("option", { textContent: x }));
+  k.value = kondisi;
+  baris.append(k);
+  isi("b-qty", { type: "number", min: 1, value: qty, ariaLabel: "Jumlah" });
+  isi("b-harga", { type: "number", min: 0, value: harga, placeholder: "Harga" });
+  const hapus = buat("button", { type: "button", textContent: "×", className: "merah", title: "Hapus" });
+  hapus.onclick = () => { baris.remove(); tampil(); };
+  baris.append(hapus);
+  $("barang").append(baris);
+}
+
+let jenis = "invoice";
+function tampil() {
+  const d = baca(), h = hitung(d), beli = d.arah === "beli", kw = jenis === "kwitansi";
+  $("info").className = "status " + h.status;
+  $("info").textContent = `${LABEL[h.status]} · Total ${rp(h.total)}${h.sisa && h.dibayar ? " · Sisa " + rp(h.sisa) : ""}`;
+  $("cKwitansi").disabled = !h.dibayar;
+  $("vJudul").textContent = kw ? "KWITANSI" : "INVOICE";
+  $("vNomor").textContent = `No. ${kw ? "KW" : "INV"}-${id}`;
+  $("vTanggal").textContent = tgl(kw && d.tanggalBayar ? d.tanggalBayar : d.tanggal);
+  $("lPihak").textContent = kw ? (beli ? "Dibayarkan kepada" : "Sudah terima dari") : "Ditujukan kepada";
+  $("vNama").textContent = d.nama || "..........................................";
+  $("vHp").textContent = d.hp;
+  $("vCap").textContent = LABEL[h.status];
+  $("vBarang").replaceChildren(...d.barang.map((b, i) => {
+    const tr = buat("tr"), nama = buat("td", { textContent: b.nama });
+    if (b.ket) nama.append(buat("small", { textContent: b.ket }));
+    tr.append(buat("td", { textContent: i + 1 }), nama, buat("td", { textContent: b.kondisi }),
+      ...[+b.qty || 0, rp(+b.harga || 0), rp((+b.qty || 0) * (+b.harga || 0))].map(x => buat("td", { className: "r", textContent: x })));
+    return tr;
+  }));
+  const rows = [["Subtotal", h.subtotal]];
+  if (+d.potongan) rows.push(["Potongan", -d.potongan]);
+  rows.push(["Total", h.total]);
+  if (h.dibayar) rows.push(["Dibayar", h.dibayar], ["Sisa", h.sisa]);
+  $("vJumlah").replaceChildren(...rows.map(([k, n]) => {
+    const tr = buat("tr", { className: k === "Total" ? "tebal" : "" });
+    tr.append(buat("td", { textContent: k }), buat("td", { className: "r", textContent: rp(+n) }));
+    return tr;
+  }));
+  $("lBilang").textContent = kw ? "Terbilang (uang diterima)" : "Terbilang (total tagihan)";
+  $("vBilang").textContent = kalimat(kw ? h.dibayar : h.total);
+  $("vCara").textContent = h.dibayar ? "Cara bayar: " + d.cara : "";
+  $("vGaransi").textContent = d.garansi && "Garansi: " + d.garansi;
+  $("vCatatan").textContent = d.catatan && "Catatan: " + d.catatan;
+  $("kotakBayar").hidden = !kw;
+  $("lTerima").textContent = kw ? "Penerima" : "Hormat kami";
+  $("bayar").textContent = beli ? TOKO : d.nama;
+  $("terima").textContent = kw && beli ? d.nama : TOKO;
+  ukurKertas();
+}
+
+// tinggi kertas mengikuti isi, supaya PDF tidak menyisakan halaman kosong
+const kertas = document.head.appendChild(buat("style"));
+function ukurKertas() {
+  const nota = document.querySelector(".nota");
+  nota.style.cssText = "width:186mm;padding:0;margin:0;font-size:13px";
+  const lebar = matchMedia("(max-width:640px)").matches;
+  const tinggi = Math.ceil(nota.offsetHeight * 25.4 / 96) + (lebar ? 45 : 28);
+  nota.style.cssText = "";
+  kertas.textContent = `@media print{@page{size:210mm ${Math.min(tinggi, 297)}mm;margin:12mm}}`;
+}
+
+function buka(d) {
+  f.reset();
+  $("barang").replaceChildren();
+  if (d) {
+    id = d.id;
+    for (const k of ["nama", "hp", "tanggal", "arah", "potongan", "dibayar", "cara", "garansi", "catatan"]) f[k].value = d[k] ?? "";
+    d.barang.forEach(tambah);
+  } else {
+    const n = new Date();
+    id = "YG-" + hariIni().replaceAll("-", "") + "-" + [n.getHours(), n.getMinutes(), n.getSeconds()].map(x => String(x).padStart(2, "0")).join("");
+    f.tanggal.value = hariIni();
+  }
+  jenis = d && hitung(d).status === "Lunas" ? "kwitansi" : "invoice";
+  tab("buat");
+  tampil();
+}
+
+function tab(nama) {
+  $("buat").hidden = nama !== "buat";
+  $("riwayat").hidden = nama !== "riwayat";
+  document.querySelector(".nota").hidden = nama !== "buat";
+  $("tabBuat").className = nama === "buat" ? "utama" : "";
+  $("tabRiwayat").className = nama === "riwayat" ? "utama" : "";
+}
+
+async function api(method, body, query = "") {
+  const r = await fetch("/admin/api/nota" + query, { method, body: body && JSON.stringify(body) });
+  if (!r.ok) throw new Error("server menjawab " + r.status);
+  return r.json();
+}
+const pesan = t => { $("pesan").textContent = t; };
+
+async function simpan() {
+  const d = baca();
+  if (!d.barang.length) { pesan("Isi barang dulu."); return false; }
+  const lama = semua.find(x => x.id === d.id);
+  if (hitung(d).dibayar) d.tanggalBayar = lama && lama.dibayar === d.dibayar && lama.tanggalBayar || hariIni();
+  try {
+    await api("POST", d);
+    semua = [d, ...semua.filter(x => x.id !== d.id)];
+    pesan("Tersimpan.");
+    return true;
+  } catch (e) { pesan("Gagal menyimpan: " + e.message); return false; }
+}
+
+async function cetak(j) {
+  const d = baca();
+  if (!d.barang.length) return pesan("Isi barang dulu.");
+  await simpan();
+  jenis = j;
+  tampil();
+  document.title = `${j === "kwitansi" ? "Kwitansi" : "Invoice"} ${d.nama || id}`;
+  print();
+}
+
+function isiRiwayat() {
+  const q = $("cari").value.toLowerCase();
+  const cocok = semua.filter(d => (d.nama + d.id).toLowerCase().includes(q));
+  $("daftarNota").replaceChildren(...cocok.map(d => {
+    const h = hitung(d), baris = buat("div", { className: "r1" }), kiri = buat("div"), tombol = buat("div", { className: "baris-tombol" });
+    kiri.append(buat("b", { textContent: d.nama || "(tanpa nama)" }), buat("small", { textContent: `${d.id} · ${tgl(d.tanggal)} · ${rp(h.total)}` }),
+      buat("span", { className: "status " + h.status, textContent: LABEL[h.status] }));
+    const b = (teks, aksi, kelas = "") => tombol.append(buat("button", { textContent: teks, className: "kecil " + kelas, onclick: aksi }));
+    b("Buka", () => buka(d));
+    if (h.status !== "Lunas") b("Tandai lunas", async () => {
+      if (!confirm(`Uang ${rp(h.sisa)} dari ${d.nama || "pelanggan"} sudah diterima?`)) return;
+      buka(d); f.dibayar.value = h.total; tampil();
+      if (await simpan()) { jenis = "kwitansi"; tampil(); }
+    }, "hijau");
+    b("Hapus", async () => {
+      if (!confirm("Hapus nota ini selamanya?")) return;
+      try { await api("DELETE", null, "?id=" + encodeURIComponent(d.id)); semua = semua.filter(x => x.id !== d.id); isiRiwayat(); }
+      catch (e) { alert("Gagal menghapus: " + e.message); }
+    }, "merah");
+    baris.append(kiri, tombol);
+    return baris;
+  }));
+  if (!cocok.length) $("daftarNota").append(buat("p", { textContent: "Belum ada nota." }));
+}
+
+$("katalog").append(buat("option", { textContent: "Pilih barang atau layanan...", value: "" }));
+for (const [kelompok, isi] of KATALOG) {
+  const g = buat("optgroup", { label: kelompok });
+  for (const x of isi) g.append(buat("option", { textContent: x[0] ? `${x[0]} (${rp(x[1])})` : "Barang lain (isi sendiri)", value: JSON.stringify(x) }));
+  $("katalog").append(g);
+}
+$("katalog").onchange = e => {
+  if (!e.target.value) return;
+  const [nama, harga, ket, kondisi] = JSON.parse(e.target.value);
+  tambah({ nama, harga, ket, kondisi });
+  if (nama.startsWith("Sewa") && !f.catatan.value) f.catatan.value = "Jaminan sewa: KTP, BPKB motor, foto serah terima";
+  e.target.value = "";
+  tampil();
+};
+f.addEventListener("input", tampil);
+f.addEventListener("submit", e => e.preventDefault());
+$("lunas").onclick = () => { f.dibayar.value = hitung(baca()).total; jenis = "kwitansi"; tampil(); };
+$("kosongBayar").onclick = () => { f.dibayar.value = ""; jenis = "invoice"; tampil(); };
+$("simpan").onclick = simpan;
+$("cInvoice").onclick = () => cetak("invoice");
+$("cKwitansi").onclick = () => cetak("kwitansi");
+$("baru").onclick = () => { if (confirm("Kosongkan isian? Yang belum disimpan akan hilang.")) { pesan(""); buka(); } };
+$("tabBuat").onclick = () => { tab("buat"); tampil(); };
+$("tabRiwayat").onclick = () => { tab("riwayat"); isiRiwayat(); };
+$("cari").oninput = isiRiwayat;
+
+buka();
+api("GET").then(d => { semua = d; if (!$("riwayat").hidden) isiRiwayat(); }).catch(e => pesan("Riwayat tidak bisa dimuat: " + e.message));
+</script>
+</body>
+</html>
