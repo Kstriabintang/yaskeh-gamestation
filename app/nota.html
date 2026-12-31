@@ -70,7 +70,7 @@ input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus
 <main>
   <div class="atas">
     <h1>Nota Yaskeh Gamestation</h1>
-    <div class="baris-tombol"><button id="tabBuat" class="utama">Buat / Ubah</button><button id="tabRiwayat">Riwayat</button></div>
+    <div class="baris-tombol"><button id="tabBuat" class="utama">Buat / Ubah</button><button id="tabRiwayat">Riwayat</button><form method="post" action="/admin/logout"><button>Keluar</button></form></div>
   </div>
 
   <div id="buat">
@@ -274,6 +274,7 @@ function tab(nama) {
 
 async function api(method, body, query = "") {
   const r = await fetch("/admin/api/nota" + query, { method, body: body && JSON.stringify(body) });
+  if (r.status === 401) throw new Error("sesi habis, muat ulang halaman untuk masuk lagi");
   if (!r.ok) throw new Error("server menjawab " + r.status);
   return r.json();
 }
