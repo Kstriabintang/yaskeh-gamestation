@@ -9,7 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;overflow:hidden;background:#06060b;color:#eef0f8;font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+body{margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;overflow-x:hidden;background:#06060b;color:#eef0f8;font:15px/1.55 system-ui,"Segoe UI",sans-serif}
+@media(max-height:620px){img{height:56px}form{padding:20px 24px}p{margin-bottom:12px}a{margin-top:10px}}
 body::before{content:"";position:fixed;inset:-46px 0 0;background:radial-gradient(600px 500px at 80% 80%,#2f7bff33,transparent 70%),radial-gradient(560px 460px at 15% 10%,#9b5cff33,transparent 70%),linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/46px 100%;animation:jalan 7s linear infinite}
 @keyframes jalan{to{transform:translateY(46px)}}
 i{position:fixed;font:700 44px system-ui;font-style:normal;opacity:.5;text-shadow:0 0 22px currentColor;animation:apung 6s ease-in-out infinite alternate}
@@ -22,7 +23,7 @@ h1{font:700 23px "Chakra Petch",system-ui,sans-serif;text-transform:uppercase;le
 p{margin:0 0 22px;color:#9aa0b8;font-size:14px}
 label{display:block;text-align:left;font-size:13px;color:#aab0d0;margin-bottom:6px}
 .isian{position:relative;margin-bottom:16px}
-input{width:100%;font:inherit;padding:13px 56px 13px 14px;border-radius:11px;border:1px solid #343963;background:#090a12;color:#fff;transition:border-color .2s,box-shadow .2s}
+input{width:100%;font:inherit;font-size:16px;padding:13px 56px 13px 14px;border-radius:11px;border:1px solid #343963;background:#090a12;color:#fff;transition:border-color .2s,box-shadow .2s}
 input:focus{outline:0;border-color:#5b6cff;box-shadow:0 0 0 3px #5b6cff44}
 .lihat{position:absolute;right:6px;top:50%;translate:0 -50%;background:#1b1e31;border:0;border-radius:8px;color:#aab0d0;padding:6px 9px;cursor:pointer;display:grid;place-items:center}
 .coret{display:none}[aria-pressed="true"] .coret{display:block}

@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#06060b;--panel:#10111c;--line:#24283e;--teks:#eef0f8;--redup:#9aa0b8;--biru:#2f7bff;--ungu:#9b5cff;--judul:"Chakra Petch",system-ui,sans-serif;--grad:linear-gradient(100deg,var(--biru),var(--ungu))}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--teks);font:400 16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
@@ -28,7 +28,7 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .tombol{display:flex;gap:12px;flex-wrap:wrap}
 
 .hero{position:relative;padding:60px 0 70px;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:-60px 0 0;background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/46px 100%;mask-image:radial-gradient(70% 70% at 50% 30%,#000,transparent);animation:jalan 6s linear infinite}
+.hero::before{content:"";position:absolute;inset:-60px 0 0;background:linear-gradient(#ffffff0a 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,#ffffff0a 1px,transparent 1px) 0 0/46px 100%;-webkit-mask-image:radial-gradient(70% 70% at 50% 30%,#000,transparent);mask-image:radial-gradient(70% 70% at 50% 30%,#000,transparent);animation:jalan 6s linear infinite}
 @keyframes jalan{to{transform:translateY(46px)}}
 .cahaya{position:absolute;width:620px;height:620px;pointer-events:none}
 .cahaya.a{background:radial-gradient(closest-side,#2f7bff4d,transparent);right:-160px;top:-60px}.cahaya.b{background:radial-gradient(closest-side,#9b5cff45,transparent);left:-260px;top:-200px}
@@ -86,7 +86,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
 .js .fx.kiri-in{transform:translateX(-60px)}.js .fx.kanan-in{transform:translateX(60px)}
 .js .fx.tampil{opacity:1;transform:none}
 
-@media(max-width:780px){.menu{display:none}.ikon:nth-of-type(n+3){display:none}.hero{padding:30px 0 50px}.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}section{padding:50px 0}.gratis{padding:26px}}
+@media(max-width:780px){html{scroll-padding-top:108px}nav .wrap{flex-wrap:wrap;height:auto;padding-top:10px;gap:0}.menu{width:100%;overflow-x:auto;justify-content:space-between;gap:6px;font-size:clamp(11px,3.35vw,14px);white-space:nowrap;scrollbar-width:none}.menu::-webkit-scrollbar{display:none}.menu a{padding:10px 0}.ikon:nth-of-type(n+3){display:none}.hero{padding:30px 0 50px}.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}section{padding:50px 0}.gratis{padding:26px}}
 .paket{margin-top:12px}.paket td{font-size:15px;padding:11px 0}
 
 .hero figure{position:relative;perspective:900px}
@@ -102,22 +102,26 @@ h2::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:0;bac
 .favorit{border-color:#7b4dff}
 .jalur.balik div{animation-direction:reverse;animation-duration:30s}
 .btn.garis{box-shadow:inset 0 0 0 1px #5a7bff55}
-.galeri{display:grid;grid-template-columns:1fr 1.7fr;gap:14px;margin-bottom:12px}
+.galeri{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;margin-bottom:12px}
 .galeri figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
 .galeri img{display:block;width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;transition:transform .8s}
 .galeri figure:hover img{transform:scale(1.08)}
-.galeri .tegak{grid-row:span 3;align-self:start;position:sticky;top:86px}.galeri .tegak img{aspect-ratio:auto;height:auto}
+.galeri .tegak{grid-row:span 3;position:relative}.galeri .tegak img{position:absolute;inset:0;aspect-ratio:auto}
 .kredit{color:var(--redup);font-size:12px;margin:0 0 20px}
-@media(max-width:700px){.galeri{grid-template-columns:1fr}.galeri .tegak{grid-row:auto;position:static}.galeri .tegak img{aspect-ratio:3/4}}
+@media(max-width:700px){.galeri{grid-template-columns:1fr}.galeri .tegak{grid-row:auto}.galeri .tegak img{position:static;aspect-ratio:auto;height:auto}}
 footer{text-align:center;padding-bottom:36px}
 img{-webkit-user-drag:none;user-select:none}
 .hero figure img,.galeri img,.rak img{pointer-events:none}
 .galeri figure:hover img{transform:none}
-.rak{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:8px 0 22px}
+.rak{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:8px 0 22px}
+.rak figure{width:calc((100% - 48px)/5)}
 .rak figure{margin:0;transition:translate .25s}.rak figure:hover{translate:0 -6px}
 .rak img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line)}
 .rak figcaption{font-size:12px;color:var(--redup);margin-top:6px;text-align:center}
-@media(max-width:780px){.rak{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:559px){.rak figure{width:calc((100% - 24px)/3)}}
+.langkah .ket{margin:0 0 34px}
+/* tablet: tiga kartu tetap sebaris */
+@media(min-width:640px) and (max-width:920px){.grid{grid-template-columns:repeat(3,1fr);gap:12px}.kartu{padding:16px}.harga{font-size:clamp(22px,3.4vw,32px)}.tarif .harga{font-size:clamp(24px,3.8vw,36px)}.kartu h3{font-size:18px}.btn{padding:12px 14px}}
 </style>
 </head>
 <body>
@@ -236,7 +240,7 @@ img{-webkit-user-drag:none;user-select:none}
 </div></section>
 
 <section id="lokasi"><div class="wrap">
-  <div class="fx"><h2>Lokasi</h2><p class="ket">Jl. Indragiri<br>Pematang Reba, Rengat Barat, Indragiri Hulu<br>WhatsApp 0813-8465-0450<br>Instagram <a href="https://www.instagram.com/yaskeh.playstation_/" target="_blank" rel="noopener">@yaskeh.playstation_</a></p>
+  <div class="fx"><h2>Lokasi</h2><p class="ket">Jl. Indragiri<br>Pematang Reba, Indragiri Hulu<br>WhatsApp 0813-8465-0450<br>Instagram <a href="https://www.instagram.com/yaskeh.playstation_/" target="_blank" rel="noopener">@yaskeh.playstation_</a></p>
     <div class="tombol">
       <a class="btn" data-wa="Halo Yaskeh Gamestation, saya mau tanya.">Chat sekarang</a>
       <a class="btn garis" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.+Indragiri+samping+RSUD+Indrasari+Pematang+Reba+Rengat+Barat">Buka Maps</a>
