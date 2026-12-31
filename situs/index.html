@@ -90,11 +90,35 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
 .js .fx.tampil{opacity:1;transform:none}
 
 @media(max-width:780px){.menu{display:none}.hero{padding:30px 0 50px}.hero .wrap{grid-template-columns:1fr}.hero figure{order:-1}section{padding:50px 0}.gratis{padding:26px}}
-@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .fx{opacity:1;transform:none}.boks{transform:rotateY(-24deg)}}
 .paket{margin-top:12px}.paket td{font-size:15px;padding:11px 0}
+
+#latar{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero figure{position:relative;perspective:900px}
+.hero figure img{transform-style:preserve-3d}
+.miring{transition:transform .25s ease;will-change:transform}
+.cincin{position:absolute;left:50%;top:50%;width:92%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:2px dashed #5a7bff55;animation:spin 26s linear infinite;z-index:-1}
+.cincin+.cincin{width:70%;border-color:#c06bff55;animation-duration:18s;animation-direction:reverse}
+@keyframes spin{to{rotate:360deg}}
+.ikon{position:absolute;font:700 34px var(--judul);opacity:.75;text-shadow:0 0 18px currentColor;animation:terbang 6s ease-in-out infinite alternate}
+@keyframes terbang{to{transform:translateY(-26px) rotate(28deg)}}
+h2{position:relative;display:inline-block}
+h2::after{content:"";position:absolute;left:0;bottom:-3px;height:3px;width:0;background:var(--grad);transition:width .8s .25s}
+.tampil h2::after{width:100%}
+.kartu{position:relative;overflow:hidden}
+.kartu::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--x,-300px) var(--y,-300px),#ffffff1f,transparent 65%);pointer-events:none}
+.favorit{border-color:transparent;background:linear-gradient(180deg,#171a30,var(--panel)) padding-box,conic-gradient(from var(--sudut),#2f7bff,#c06bff,#00e0ff,#ff4fb0,#2f7bff) border-box;border-width:2px;animation:putar-garis 3.5s linear infinite}
+@property --sudut{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes putar-garis{to{--sudut:360deg}}
+.jalur.balik div{animation-direction:reverse;animation-duration:30s}
+.btn.garis{box-shadow:inset 0 0 0 1px #5a7bff55}
+.saklar{background:none;border:1px solid var(--line);color:var(--redup);border-radius:20px;padding:5px 14px;cursor:pointer;margin-top:10px;font:inherit}
+.diam *,.diam *::before,.diam *::after{animation:none!important;transition:none!important}
+.diam .fx{opacity:1!important;transform:none!important}
+.diam #latar{display:none}
 </style>
 </head>
 <body>
+<canvas id="latar" aria-hidden="true"></canvas>
 <div id="bar"></div>
 <nav><div class="wrap">
   <a class="merek" href="#"><img src="img/logo.png" alt="">Yaskeh Gamestation</a>
@@ -112,11 +136,15 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
         <a class="btn garis" href="#rental">Harga rental</a>
       </div>
     </div>
-    <figure id="gambar"><img src="img/ps4.webp" alt="Konsol PS4 dengan stik" width="1200" height="600"></figure>
+    <figure id="gambar"><i class="cincin"></i><i class="cincin"></i>
+      <span class="ikon" style="left:4%;top:4%;color:#5ee7c0">△</span><span class="ikon" style="right:6%;top:0;color:#ff6b8a;animation-delay:-2s">○</span>
+      <span class="ikon" style="left:12%;bottom:-6%;color:#6aa8ff;animation-delay:-3s">✕</span><span class="ikon" style="right:2%;bottom:6%;color:#e58bff;animation-delay:-4s">□</span><img src="img/ps4.webp" alt="Konsol PS4 dengan stik" width="1200" height="600"></figure>
   </div>
 </header>
 
 <div class="jalur" aria-hidden="true"><div id="teks-jalan"><span>Rental PS</span>✦<span>Jual full set</span>✦<span>Terima beli unit</span>✦<span>Antar jemput gratis</span>✦<span>Pematang Reba</span>✦</div></div>
+
+<div class="jalur balik" aria-hidden="true"><div><span>PS3</span>✦<span>PS4</span>✦<span>PS5</span>✦<span>TV 32 inci</span>✦<span>Stik</span>✦<span>PS3</span>✦<span>PS4</span>✦<span>PS5</span>✦<span>TV 32 inci</span>✦<span>Stik</span>✦<span>PS3</span>✦<span>PS4</span>✦<span>PS5</span>✦<span>TV 32 inci</span>✦<span>Stik</span>✦<span>PS3</span>✦<span>PS4</span>✦<span>PS5</span>✦<span>TV 32 inci</span>✦<span>Stik</span>✦</div></div>
 
 <section id="unit"><div class="wrap">
   <div class="fx"><h2>Paket Full Set</h2><p class="ket">Konsol, TV dan stik. Sampai rumah tinggal colok.</p></div>
@@ -127,7 +155,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
       <ul><li>Unit bekas (second), HEN</li><li>Penyimpanan 512GB</li><li>Sudah termasuk TV dan stik</li><li>Antar gratis sekitar Pematang Reba</li></ul>
       <a class="btn" data-wa="Halo, saya mau pesan PS3 full set (Rp4.500.000).">Pesan PS3</a>
     </article>
-    <article class="kartu fx" style="--c:#7b4dff;--d:.12s">
+    <article class="kartu fx favorit" style="--c:#7b4dff;--d:.12s">
       <div class="panggung"><div class="boks"></div></div>
       <h3>PS4 Full Set</h3><p class="harga" data-angka="5500000">Rp5.500.000</p>
       <ul><li>HEN</li><li>Penyimpanan 512GB</li><li>Sudah termasuk TV dan stik</li><li>Antar gratis sekitar Pematang Reba</li></ul>
@@ -167,7 +195,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
       <table class="paket"><tr><td>6 jam</td><td>Rp10.000</td></tr><tr><td>12 jam</td><td>Rp20.000</td></tr><tr><td>24 jam</td><td>Rp30.000</td></tr></table><p class="ket" style="flex:1;margin:0 0 18px">TV Full HD, tinggal colok.</p>
       <a class="btn garis" data-wa="Halo, mau sewa PS sekalian TV 32 inch.">Sewa sekarang</a></div>
   </div>
-  <div class="kartu fx" style="margin-top:20px"><h3>Syarat sewa</h3><p class="ket" style="margin:0">1. KTP &nbsp; 2. BPKB motor &nbsp; 3. Wajib foto serah terima barang</p></div>
+  <div class="kartu fx" style="margin-top:20px"><h3>Syarat sewa</h3><p class="ket" style="margin:0">Jaminan <b>KTP atau BPKB motor</b> (cukup salah satu), dan wajib foto serah terima barang.</p></div>
 </div></section>
 
 <section id="pesan" class="langkah"><div class="wrap">
@@ -195,7 +223,7 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
   </div>
 </div></section>
 
-<footer><div class="wrap">&copy; 2027 Yaskeh Gamestation. PlayStation adalah merek dagang Sony Interactive Entertainment; toko ini usaha independen.</div></footer>
+<footer><div class="wrap">&copy; 2027 Yaskeh Gamestation. PlayStation adalah merek dagang Sony Interactive Entertainment; toko ini usaha independen.<br><button class="saklar" id="saklar" type="button"></button></div></footer>
 <a class="wa-apung" data-wa="Halo Yaskeh Gamestation, saya mau tanya.">WhatsApp</a>
 
 <script>
@@ -248,6 +276,56 @@ footer{border-top:1px solid var(--line);padding:28px 0 90px;color:var(--redup);f
     semua(".menu a").forEach(a => a.classList.toggle("aktif", a.getAttribute("href") === aktif));
   };
   addEventListener("scroll", gulir, { passive: true });
+
+  // tombol nyala/matikan animasi
+  const akar = document.documentElement, saklar = document.getElementById("saklar");
+  const setGerak = mati => { akar.classList.toggle("diam", mati); saklar.textContent = mati ? "Nyalakan animasi" : "Matikan animasi"; };
+  setGerak(localStorage.getItem("diam") === "1");
+  saklar.onclick = () => { const mati = !akar.classList.contains("diam"); localStorage.setItem("diam", mati ? "1" : "0"); setGerak(mati); };
+
+  // kartu dan gambar miring mengikuti kursor / sentuhan
+  semua(".kartu").forEach(k => {
+    k.classList.add("miring");
+    k.addEventListener("pointermove", e => {
+      if (akar.classList.contains("diam")) return;
+      const r = k.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      k.style.setProperty("--x", x + "px"); k.style.setProperty("--y", y + "px");
+      if (e.pointerType === "mouse" && k.classList.contains("tampil"))
+        k.style.transform = `perspective(900px) rotateX(${(.5 - y / r.height) * 7}deg) rotateY(${(x / r.width - .5) * 7}deg)`;
+    });
+    k.addEventListener("pointerleave", () => { k.style.transform = ""; k.style.removeProperty("--x"); });
+  });
+  const foto = gambar.querySelector("img");
+  addEventListener("pointermove", e => {
+    if (e.pointerType === "mouse" && !akar.classList.contains("diam"))
+      foto.style.rotate = `${e.clientX / innerWidth - .5} ${-(e.clientY / innerHeight - .5)} 0 14deg`;
+  });
+
+  // partikel bentuk stik melayang di latar
+  const kanvas = document.getElementById("latar"), c = kanvas.getContext("2d");
+  const warna = ["#5ee7c0", "#ff6b8a", "#6aa8ff", "#e58bff"], acak = (a, b) => a + Math.random() * (b - a);
+  let titik = [];
+  const ukur = () => {
+    kanvas.width = innerWidth; kanvas.height = innerHeight;
+    titik = Array.from({ length: Math.min(46, innerWidth / 24) }, () => ({ x: acak(0, innerWidth), y: acak(0, innerHeight), s: acak(5, 13), v: acak(.2, .8), p: acak(0, 6.3), j: Math.floor(acak(0, 4)) }));
+  };
+  const gambarkan = () => {
+    c.clearRect(0, 0, kanvas.width, kanvas.height);
+    for (const t of titik) {
+      t.y -= t.v; t.p += .008;
+      if (t.y < -20) { t.y = kanvas.height + 20; t.x = acak(0, kanvas.width); }
+      c.save(); c.translate(t.x + Math.sin(t.p) * 24, t.y); c.rotate(t.p);
+      c.strokeStyle = warna[t.j]; c.globalAlpha = .28; c.lineWidth = 1.6; c.beginPath();
+      const s = t.s;
+      if (t.j === 0) { c.moveTo(0, -s); c.lineTo(s, s * .8); c.lineTo(-s, s * .8); c.closePath(); }
+      else if (t.j === 1) c.arc(0, 0, s * .85, 0, 7);
+      else if (t.j === 2) { c.moveTo(-s, -s); c.lineTo(s, s); c.moveTo(s, -s); c.lineTo(-s, s); }
+      else c.rect(-s * .8, -s * .8, s * 1.6, s * 1.6);
+      c.stroke(); c.restore();
+    }
+    requestAnimationFrame(gambarkan);
+  };
+  addEventListener("resize", ukur); ukur(); gambarkan();
   gulir();
 </script>
 </body>

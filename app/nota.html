@@ -51,7 +51,14 @@ table{width:100%;border-collapse:collapse}
 .ttd div{width:36%}.ttd p{margin:56px 0 0;border-top:1px solid #14162b;min-height:20px}
 .ttd div[hidden]+div{margin-left:auto}
 @media(max-width:640px){.form{grid-template-columns:1fr}.item{grid-template-columns:1fr 1fr}.item .b-nama,.item .b-ket{grid-column:1/-1}.nota{padding:14px;font-size:11.5px}.bawah{grid-template-columns:1fr}}
+.panel{animation:masuk .5s cubic-bezier(.2,.8,.2,1) both}.panel+.panel{animation-delay:.08s}
+.nota{animation:masuk .6s .16s cubic-bezier(.2,.8,.2,1) both}
+.item,.r1{animation:masuk .35s both}
+@keyframes masuk{from{opacity:0;transform:translateY(18px)}}
+button{transition:transform .15s,filter .2s}button:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.18)}button:active{transform:scale(.97)}
+input,select{transition:border-color .2s,box-shadow .2s}input:focus,select:focus{outline:0;border-color:#5b6cff;box-shadow:0 0 0 3px #5b6cff44}
 @media print{
+  *{animation:none!important}
   body{background:#fff}main{padding:0;max-width:none}
   main>*:not(.nota){display:none}
   .nota{margin:0;padding:0;border-radius:0;font-size:13px;overflow:visible}
@@ -158,6 +165,7 @@ function hitung(d) {
   return { subtotal, total, dibayar, sisa: total - dibayar, status };
 }
 const LABEL = { Lunas: "LUNAS", DP: "BELUM LUNAS (DP)", Belum: "BELUM DIBAYAR" };
+// status "belum dibayar" hanya tampil di layar, tidak dicetak di nota
 
 function baca() {
   const d = Object.fromEntries(new FormData(f));
@@ -199,6 +207,7 @@ function tampil() {
   $("vNama").textContent = d.nama || "..........................................";
   $("vHp").textContent = d.hp;
   $("vCap").textContent = LABEL[h.status];
+  $("vCap").hidden = h.status === "Belum";
   $("vBarang").replaceChildren(...d.barang.map((b, i) => {
     const tr = buat("tr"), nama = buat("td", { textContent: b.nama });
     if (b.ket) nama.append(buat("small", { textContent: b.ket }));
@@ -328,7 +337,7 @@ $("katalog").onchange = e => {
   if (!e.target.value) return;
   const [nama, harga, ket, kondisi] = JSON.parse(e.target.value);
   tambah({ nama, harga, ket, kondisi });
-  if (nama.startsWith("Sewa") && !f.catatan.value) f.catatan.value = "Jaminan sewa: KTP, BPKB motor, foto serah terima";
+  if (nama.startsWith("Sewa") && !f.catatan.value) f.catatan.value = "Jaminan sewa: KTP atau BPKB motor, dan foto serah terima";
   e.target.value = "";
   tampil();
 };
